@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-bg="none">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab · Door 17</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; }
+html { background: #0a0a0a; color: #ededed; color-scheme: dark; font: 14px/1.5 "Geist", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { max-width: 1240px; margin: 0 auto; padding: 64px 32px 120px; }
+header { margin-bottom: 64px; }
+h1 { font-size: 32px; font-weight: 500; letter-spacing: -.04em; line-height: 40px; }
+header p { color: #a1a1a1; margin-top: 8px; max-width: 60ch; }
+section { margin-top: 80px; }
+h2 { font-size: 20px; font-weight: 500; letter-spacing: -.02em; line-height: 28px; }
+h2 + p { color: #a1a1a1; margin: 4px 0 24px; max-width: 70ch; }
+.mono, code { font-family: "Geist Mono", ui-monospace, monospace; font-size: 12px; }
+.grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
+.card { display: block; color: inherit; text-decoration: none; border: 1px solid #1f1f1f; border-radius: 12px; overflow: hidden; background: #000; transition: border-color .2s; }
+.card:hover { border-color: #3d3d3d; }
+.view { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+.view iframe { position: absolute; top: 0; left: 0; border: 0; pointer-events: none; transform-origin: 0 0; }
+.meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 16px; border-top: 1px solid #1f1f1f; background: #0a0a0a; }
+.meta b { font-weight: 500; }
+.meta span { color: #8f8f8f; }
+.pick { color: #ededed !important; }
+.desc { padding: 0 16px 14px; color: #a1a1a1; background: #0a0a0a; font-size: 13px; }
+
+/* favicons */
+.favs { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.fav { border: 1px solid #1f1f1f; border-radius: 12px; padding: 20px; background: #0a0a0a; }
+.sizes { display: flex; align-items: flex-end; gap: 16px; height: 96px; }
+.sizes img { image-rendering: auto; }
+.tabs { margin-top: 16px; display: grid; gap: 8px; }
+.tab { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 8px; font-size: 12px; }
+.tab.dark { background: #2b2b2b; color: #e8e8e8; }
+.tab.light { background: #eeeeee; color: #1f1f1f; }
+.fav .meta { padding: 16px 0 0; border: 0; background: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Door 17 · alternatives</h1>
+  <p>Every preview is the real page, live. Click one to open it full screen. Mix and match with <code>index.html?bg=…&amp;type=…&amp;fav=…</code>. Marked ● is what <code>index.html</code> uses now.</p>
+</header>
+
+<section>
+  <h2>Background</h2>
+  <p>Flat black, no gradient and no tiling, so there's no seam. Each one is random grey specks drawn per pixel, at real scale.</p>
+  <div class="grid" id="bgs"></div>
+</section>
+
+<section>
+  <h2>Title</h2>
+  <p>Six treatments of “Door № 17”. Spacing follows Geist's 4px rhythm; tracking tightens as size grows and opens up on small caps.</p>
+  <div class="grid" id="types"></div>
+</section>
+
+<section>
+  <h2>Favicon</h2>
+  <p>All hand-drawn on a 32px grid (no font needed, so they render the same everywhere). Shown at 16, 32, 48 and 96px, then in a dark and a light tab bar.</p>
+  <div class="favs" id="favs"></div>
+</section>
+
+<script src="site.js"></script>
+<script>
+const BGS = [
+  ["twinkle", "Dust + glints", "Fine static grain with a few specks that slowly flare and fade."],
+  ["dust", "Dust", "The same grain, perfectly still.", true],
+  ["night", "Night", "Darker, fewer but brighter specks, rare glints. Most like a night sky."],
+  ["film", "Film", "Grain that moves, like film stock. Most alive, a bit busier."],
+];
+const TYPES = [
+  ["bodoni", "A · Bodoni, refined", "The current look, tightened: № sized to cap height, equal space either side."],
+  ["italic", "B · Bodoni italic", "Italic “Door”, upright № 17. Warmer, more literary."],
+  ["geist", "C · Geist Light", "Geist 250 at −5.5% tracking, № as a small mono superscript. Most Vercel."],
+  ["geistno", "D · Geist + drawn №", "Geist 200 throughout, the animated № redrawn with square ends.", true],
+  ["split", "E · Split", "Tiny mono DOOR NO. over a large Bodoni 17. The number is the logo."],
+  ["label", "F · Label", "Door is the hero; the name sits under it as a quiet tracked mono line."],
+];
+const FAVS = [
+  ["bodoni", "Bodoni 17", "Matches the title. Thick/thin contrast survives at 16px."],
+  ["sans", "Geist-style 17", "Even strokes, most legible at tiny sizes.", true],
+  ["mono", "Mono 17", "Footed 1, like Geist Mono."],
+  ["inverse", "Bodoni, inverted", "White tile: stands out in a dark tab bar."],
+  ["bare", "Bodoni, no tile", "Just the numerals; flips black/white with the system theme."],
+  ["arch", "Arch + 17", "The door with the number inside. Loses detail at 16px."],
+];
+
+function frameCard(href, title, desc, cur) {
+  const a = document.createElement("a");
+  a.className = "card"; a.href = href.replace("&instant", ""); a.target = "_blank";
+  a.innerHTML = `<div class="view"><iframe loading="lazy" tabindex="-1" title="${title}"></iframe></div>
+    <div class="meta"><b>${title}</b><span class="mono ${cur ? "pick" : ""}">${cur ? "● current" : ""}</span></div>
+    <div class="desc">${desc}</div>`;
+  a.querySelector("iframe").src = href; // set as a property so & is never HTML-escaped
+  return a;
+}
+const VW = 1280, VH = 800; // render every preview as a laptop screen, then scale it down
+function fit() {
+  document.querySelectorAll(".view").forEach(v => {
+    const f = v.querySelector("iframe"), s = v.clientWidth / VW;
+    f.style.width = VW + "px"; f.style.height = VH + "px"; f.style.transform = `scale(${s})`;
+  });
+}
+BGS.forEach(([k, t, d, c]) => bgs.append(frameCard(`about.html?bg=${k}`, t, d, c)));
+TYPES.forEach(([k, t, d, c]) => types.append(frameCard(`index.html?type=${k}&instant`, t, d, c)));
+FAVS.forEach(([k, t, d, c]) => {
+  const src = "data:image/svg+xml," + encodeURIComponent(DOOR_FAVICONS[k]);
+  const el = document.createElement("div"); el.className = "fav";
+  el.innerHTML = `<div class="sizes">${[16, 32, 48, 96].map(s => `<img src="${src}" width="${s}" height="${s}" alt="">`).join("")}</div>
+    <div class="tabs">
+      <div class="tab dark"><img src="${src}" width="16" height="16" alt="">Door 17</div>
+      <div class="tab light"><img src="${src}" width="16" height="16" alt="">Door 17</div>
+    </div>
+    <div class="meta"><b>${t}</b><span class="mono ${c ? "pick" : ""}">${c ? "● current" : `?fav=${k}`}</span></div>
+    <p style="color:#a1a1a1;font-size:13px;margin-top:4px">${d}</p>`;
+  favs.append(el);
+});
+fit(); addEventListener("resize", fit);
+</script>
+</body>
+</html>

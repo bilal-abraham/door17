@@ -1,33 +1,82 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="geistno" data-bg="dust">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Door 17</title>
 <meta name="description" content="Door No. 17">
-<meta name="theme-color" content="#0a0a0a">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230a0a0a'/><path d='M9 27V15A9.29 9.29 0 0 1 16 6A9.29 9.29 0 0 1 23 15V27Z' fill='none' stroke='%23f2f2f2' stroke-width='2' stroke-linejoin='round'/></svg>">
+<meta name="theme-color" content="#070707">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Cg transform='matrix(1.16 0 0 1.16 -3.60 -2.68)'%3E%3Cpath d='M8.2 10.4 12.7 7.2V25M16.6 8.4H25.6L19.4 25' fill='none' stroke='%23f2f2f2' stroke-width='2.4' stroke-linejoin='miter'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Geist:wght@200..500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<script>
+  // ?type=… picks a title treatment (see lab.html)
+  { const t = new URLSearchParams(location.search).get("type"); if (t) document.documentElement.dataset.type = t; }
+</script>
 <style>
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; }
-html { background-color: #050505; color-scheme: dark; }
-body {
-  display: grid; place-items: center; padding: 16px 16px 48px; overflow: hidden; color: #efefef;
-  background: #0a0a0a radial-gradient(90% 120% at 88% 18%, #3a3a3a 0%, #1b1b1b 38%, #0a0a0a 70%, #050505 100%);
-  -webkit-font-smoothing: antialiased;
-}
-body::before, body::after { content: ""; position: fixed; inset: -2px; pointer-events: none; }
-/* slow blotches of light and dark, then clumpy grain */
-body::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.5 0 0 0 -0.25 1.5 0 0 0 -0.25 1.5 0 0 0 -0.25 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.28' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='2.2 0 0 0 -0.6000000000000001 2.2 0 0 0 -0.6000000000000001 2.2 0 0 0 -0.6000000000000001 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"); background-size: 900px 900px, 300px 300px; mix-blend-mode: overlay; opacity: .75; }
-body::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='2 0 0 0 -0.5 2 0 0 0 -0.5 2 0 0 0 -0.5 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"); background-size: 200px 200px; mix-blend-mode: overlay; opacity: .4; }
-main { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: min(5vh, 44px); }
-h1 { font-family: "Bodoni Moda", serif; font-weight: 400; font-variation-settings: "opsz" 96; font-size: clamp(44px, min(12vw, 10vh), 112px); line-height: 1; white-space: nowrap; }
-.no { display: inline-block; overflow: visible; vertical-align: baseline; height: .68em; width: .82em; margin: 0 .16em 0 .26em;
-  stroke: currentColor; stroke-width: 5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+html { background: #070707; color-scheme: dark; }
+body { display: grid; place-items: center; padding: 16px 16px 48px; overflow: hidden; color: #ededed; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+main { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: var(--gap, min(6vh, 48px)); }
+
+/* ---------- title: shared pieces ---------- */
+h1 { font-weight: 400; line-height: 1; white-space: nowrap; font-kerning: normal; font-feature-settings: "kern", "lnum"; }
+h1 > * { display: inline-block; }
+.no { overflow: visible; vertical-align: baseline; stroke: currentColor; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+h1 > .no-t { display: none; }
+
+/* A · Bodoni, refined: the original, with the № sized to cap height and even spacing either side */
+[data-type="bodoni"] h1 { font-family: "Bodoni Moda", serif; font-variation-settings: "opsz" 96; font-size: clamp(44px, min(11vw, 9.5vh), 104px); letter-spacing: -.012em; }
+[data-type="bodoni"] .no { height: .655em; width: .80em; margin: 0 .2em 0 .24em; stroke-width: 4.6; }
+[data-type="bodoni"] .n17 { letter-spacing: -.03em; }
+
+/* B · Bodoni italic Door, upright № 17 */
+[data-type="italic"] h1 { font-family: "Bodoni Moda", serif; font-variation-settings: "opsz" 96; font-size: clamp(44px, min(11vw, 9.5vh), 104px); }
+[data-type="italic"] .w-door { font-style: italic; letter-spacing: -.01em; margin-right: .06em; }
+[data-type="italic"] .no { height: .655em; width: .80em; margin: 0 .2em 0 .22em; stroke-width: 4.6; }
+[data-type="italic"] .n17 { letter-spacing: -.03em; }
+
+/* C · Geist: light, tight, № as a small mono superscript */
+[data-type="geist"] { --gap: min(7vh, 56px); }
+[data-type="geist"] h1 { font-family: "Geist", system-ui, sans-serif; font-weight: 250; font-size: clamp(44px, min(11vw, 9.5vh), 100px); letter-spacing: -.055em; }
+[data-type="geist"] .no { display: none; }
+[data-type="geist"] h1 > .no-t { display: inline-block; font-family: "Geist Mono", ui-monospace, monospace; text-transform: uppercase; font-size: .16em; letter-spacing: .1em; vertical-align: top; margin: .5em .5em 0 1.5em; color: #8f8f8f; }
+[data-type="geist"] .n17 { letter-spacing: -.06em; }
+
+/* D · Label: the door is the hero, the name is a small tracked mono line */
+[data-type="label"] { --gap: 40px; }
+[data-type="label"] main { flex-direction: column-reverse; }
+[data-type="label"] h1 { font-family: "Geist Mono", ui-monospace, monospace; text-transform: uppercase; font-size: 13px; letter-spacing: .32em; color: #a1a1a1; margin-right: -.32em; }
+[data-type="label"] .no { display: none; }
+[data-type="label"] h1 > .no-t { display: inline-block; margin: 0 .3em 0 1.2em; color: #5e5e5e; }
+[data-type="label"] .door { height: min(62vh, 540px); }
+
+/* E · Split: tiny mono DOOR No. over a huge Bodoni 17 */
+[data-type="split"] { --gap: min(5vh, 40px); }
+[data-type="split"] h1 { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; width: 4em; font-size: clamp(72px, min(16vw, 15vh), 150px); }
+[data-type="split"] .w-door, [data-type="split"] h1 > .no-t { display: inline-block; font-family: "Geist Mono", ui-monospace, monospace; text-transform: uppercase; font-size: 12px; letter-spacing: .36em; color: #8f8f8f; margin-bottom: 18px; }
+[data-type="split"] h1 > .no-t { color: #5e5e5e; margin-left: .6em; margin-right: -.36em; }
+[data-type="split"] .no { display: none; }
+[data-type="split"] .n17 { flex-basis: 100%; text-align: center; font-family: "Bodoni Moda", serif; font-variation-settings: "opsz" 96; letter-spacing: -.04em; }
+[data-type="split"] .door { height: min(46vh, 400px); }
+
+/* F · Geist throughout, with the drawn № in a thin square-ended stroke */
+[data-type="geistno"] { --gap: min(7vh, 56px); }
+[data-type="geistno"] h1 { font-family: "Geist", system-ui, sans-serif; font-weight: 200; font-size: clamp(44px, min(11vw, 9.5vh), 100px); letter-spacing: -.05em; }
+[data-type="geistno"] .no { height: .7em; width: .78em; margin: 0 .19em 0 .21em; stroke-width: 3.2; stroke-linecap: butt; stroke-linejoin: miter; }
+[data-type="geistno"] .n17 { letter-spacing: -.07em; }
+
+/* ---------- door ---------- */
+.dw { position: relative; display: block; color: inherit; outline: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .door { display: block; height: min(52vh, 460px); width: auto; overflow: visible; }
+.door .frame { transition: stroke .5s ease, filter .5s ease; }
+.dw:hover .frame, .dw:focus-visible .frame { stroke: #ffffff; filter: drop-shadow(0 0 6px rgba(255,255,255,.35)); }
+.fx { position: absolute; left: 10%; top: 4.857%; width: 80%; height: 80.857%; clip-path: url(#ac); -webkit-clip-path: url(#ac); mix-blend-mode: screen; transition: opacity .5s ease; opacity: .85; }
+.dw:hover .fx, .dw:focus-visible .fx { opacity: 1; }
+
+/* ---------- motion ---------- */
 .wipe { animation: wipe 1s cubic-bezier(.65,0,.35,1) .2s both; }
 @keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -10% 0 0); } }
 .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw var(--d,.7s) cubic-bezier(.65,0,.35,1) var(--t,0s) both; }
@@ -35,86 +84,78 @@ h1 { font-family: "Bodoni Moda", serif; font-weight: 400; font-variation-setting
 .fade { animation: fade var(--d,1.2s) ease var(--t,0s) both; }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .wipe, .draw, .fade { animation: none !important; stroke-dashoffset: 0; opacity: 1; clip-path: none; } }
-.dw { position: relative; }
-.fx { position: absolute; left: 10%; top: 4.857%; width: 80%; height: 80.857%; clip-path: url(#ac); -webkit-clip-path: url(#ac); mix-blend-mode: screen; }
+html.instant .wipe, html.instant .draw, html.instant .fade { animation: none !important; stroke-dashoffset: 0; opacity: 1; clip-path: none; }
 </style>
 </head>
 <body>
 <main>
-  <h1 aria-label="Door No. 17"><span class="wipe" style="display:inline-block">Door</span><svg class="no" viewBox="0 0 120 100" aria-hidden="true">
+  <h1 aria-label="Door No. 17"><span class="w-door wipe">Door</span><svg class="no" viewBox="0 0 120 100" aria-hidden="true">
     <path class="draw" pathLength="1" d="M4 100 V0 L60 100 V0" style="--t:1.2s;--d:1.2s"/>
     <circle class="draw" pathLength="1" cx="94" cy="24" r="21" transform="rotate(-90 94 24)" style="--t:2.3s;--d:.7s"/>
     <path class="draw" pathLength="1" d="M72 64 H116" style="--t:2.95s;--d:.45s"/>
-  </svg><span class="fade" style="--t:3.1s;--d:1s">17</span></h1>
-  <div class="dw">
-  <svg class="door" viewBox="0 0 200 350" aria-hidden="true">
-
-    <path class="draw" pathLength="1" d="M20 300 V130 A120 120 0 0 1 100 17 A120 120 0 0 1 180 130 V300" fill="none" stroke="#e6e6e6" stroke-width=".9" style="--t:2.4s;--d:1.8s"/>
-    <line class="draw" pathLength="1" x1="-40" y1="300" x2="240" y2="300" stroke="#2e2e2e" stroke-width=".6" style="--t:.35s;--d:1.3s"/>
-  </svg>
-  <canvas class="fx" id="fx"></canvas>
-  <svg width="0" height="0" style="position:absolute"><clipPath id="ac" clipPathUnits="objectBoundingBox"><path d="M0 1 V.3993 A.75 .424 0 0 1 .5 0 A.75 .424 0 0 1 1 .3993 V1 Z"/></clipPath></svg>
-  </div>
+  </svg><span class="no-t fade" aria-hidden="true" style="--t:1.2s;--d:1s">No.</span><span class="n17 fade" style="--t:2.2s;--d:1s">17</span></h1>
+  <a class="dw" href="about.html" aria-label="Open the door: about">
+    <svg class="door" viewBox="0 0 200 350" aria-hidden="true">
+      <path class="draw frame" pathLength="1" d="M20 300 V130 A120 120 0 0 1 100 17 A120 120 0 0 1 180 130 V300" fill="none" stroke="#e6e6e6" stroke-width=".9" style="--t:2.4s;--d:1.8s"/>
+      <line class="draw" pathLength="1" x1="-40" y1="300" x2="240" y2="300" stroke="#2e2e2e" stroke-width=".6" style="--t:.35s;--d:1.3s"/>
+    </svg>
+    <canvas class="fx" id="fx"></canvas>
+  </a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="ac" clipPathUnits="objectBoundingBox"><path d="M0 1 V.3993 A.75 .424 0 0 1 .5 0 A.75 .424 0 0 1 1 .3993 V1 Z"/></clipPath></svg>
 </main>
+<script src="site.js"></script>
 <script>
-// pointer, or a slow drift when the pointer is still
-let tx = 0, ty = 0, x = 0, y = 0, last = -1e9;
-addEventListener("pointermove", e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; last = performance.now(); });
-const $ = id => document.getElementById(id);
-function place() {}
+// ?instant skips the intro (used by the lab previews)
+const instant = new URLSearchParams(location.search).has("instant");
+if (instant) document.documentElement.classList.add("instant");
 
-const cv = $("fx"), cx = cv.getContext("2d");
+// digital rain inside the door
+const cv = document.getElementById("fx"), cx = cv.getContext("2d");
 let W = 0, Hh = 0, DPR = 1;
-function size() {
-  DPR = Math.min(devicePixelRatio || 1, 2);
-  W = cv.width = Math.round(cv.clientWidth * DPR * 1);
-  Hh = cv.height = Math.round(cv.clientHeight * DPR * 1);
-  if (typeof reset === "function") reset();
-}
-addEventListener("resize", size);
+const COLS = 15;
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let prev = 0;
-function tick(now) {
-  if (now - prev >= 55) { prev = now; step(now); }
-  if (!still) requestAnimationFrame(tick);
-}
-setTimeout(() => { size(); requestAnimationFrame(tick); }, still ? 0 : 4200);
-
 const CH = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン٠١٢٣٤٥٦٧٨٩ابتثجحخدذرزسشصضطظعغفقكلمنهويαβγδεζηθλμξπσφψωΣΩΔЖЯЮБДЛФאבגדהוזחטמנש#$%&*+=<>/\\|{}[]¥€£§¶∆◊∞≈±×÷";
 const pick = () => CH[Math.random() * CH.length | 0];
 let fs, rows, grid, drops;
-function reset() {
-  fs = W / 15; rows = Math.ceil(Hh / fs) + 1;
-  grid = Array.from({ length: 15 * rows }, () => ({ c: pick(), a: 0 }));
-  drops = Array.from({ length: 15 }, () => ({ y: -Math.random() * rows * .5, v: .5 + Math.random() * .8 }));
+function size() {
+  DPR = Math.min(devicePixelRatio || 1, 2);
+  W = cv.width = Math.round(cv.clientWidth * DPR);
+  Hh = cv.height = Math.round(cv.clientHeight * DPR);
+  fs = W / COLS; rows = Math.ceil(Hh / fs) + 1;
+  grid = Array.from({ length: COLS * rows }, () => ({ c: pick(), a: 0 }));
+  drops = Array.from({ length: COLS }, () => ({ y: -Math.random() * rows * .5, v: .5 + Math.random() * .8 }));
 }
 function step() {
   for (const g of grid) { g.a *= 0.917; if (g.a > .05 && Math.random() < .03) g.c = pick(); }
   drops.forEach((d, i) => {
     const r = Math.floor(d.y);
-    if (r >= 0 && r < rows) { const g = grid[r * 15 + i]; if (g.a < .99) { g.c = pick(); } g.a = 1; }
+    if (r >= 0 && r < rows) { const g = grid[r * COLS + i]; if (g.a < .99) g.c = pick(); g.a = 1; }
     d.y += d.v;
     if (d.y > rows && Math.random() > .9) d.y = -Math.random() * 8;
   });
   cx.clearRect(0, 0, W, Hh);
-  cx.font = `${fs * .82}px ui-monospace, Menlo, "Noto Sans", monospace`;
+  cx.font = `${fs * .82}px "Geist Mono", ui-monospace, Menlo, "Noto Sans", monospace`;
   cx.textAlign = "center"; cx.textBaseline = "top";
-  for (let r = 0; r < rows; r++) for (let i = 0; i < 15; i++) {
-    const g = grid[r * 15 + i]; if (g.a < .04) continue;
-    const headish = g.a > .97;
-    cx.globalAlpha = headish ? 1 : g.a * .85;
-    cx.fillStyle = headish ? "#ffffff" : "#b0b0b0";
+  for (let r = 0; r < rows; r++) for (let i = 0; i < COLS; i++) {
+    const g = grid[r * COLS + i]; if (g.a < .04) continue;
+    const head = g.a > .97;
+    cx.globalAlpha = head ? 1 : g.a * .85;
+    cx.fillStyle = head ? "#ffffff" : "#b0b0b0";
     cx.fillText(g.c, i * fs + fs / 2, r * fs);
   }
   cx.globalAlpha = 1;
 }
-function frame(now) {
-  if (now - last > 2500) { tx = Math.sin(now / 2600) * .45; ty = Math.sin(now / 3700) * .2; }
-  x += (tx - x) * .06; y += (ty - y) * .06;
-  place(x, y);
-  requestAnimationFrame(frame);
+let prev = 0;
+function tick(now) {
+  if (now - prev >= 55) { prev = now; step(); }
+  if (!still) requestAnimationFrame(tick);
 }
-if (matchMedia("(prefers-reduced-motion: reduce)").matches) place(0, 0); else requestAnimationFrame(frame);
+addEventListener("resize", size);
+setTimeout(() => {
+  size();
+  if (instant) for (let k = 0; k < 40; k++) step();
+  requestAnimationFrame(tick);
+}, still || instant ? 0 : 4200);
 </script>
 </body>
 </html>
